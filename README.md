@@ -3,7 +3,7 @@
 # Systèmes linéaires en grande dimension 
 # 2025-26
 
-5 Janvier 2026 - 9 Janvier 2026
+5-9 janvier 2026
 
 ## Intervenants
 
