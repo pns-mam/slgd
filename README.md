@@ -1,7 +1,7 @@
 ![PNS](logo-pns.png)
 ## MAM3 - SLGD
 # Systèmes linéaires en grande dimension 
-# 2025 - 2026
+# 2025-26
 
 5 Janvier 2026 - 9 Janvier 2026
 
