@@ -1,14 +1,14 @@
 ![PNS](logo-pns.png)
 ## MAM3 - SLGD
 # Systèmes linéaires en grande dimension 
-# 2025-26
+# 2026-27
 
-5-9 janvier 2026
+4-8 janvier 2027
 
 ## Intervenants
 
-- [Jean-Luc Bouchot](https://jlbouchot.github.io)
 - [Mahmoud Elsawy](https://www-sop.inria.fr/atlantis/perso/Mahmoud.Elsawy/elsawy.html)
+- [Ksenia Kozhanova](https://www.linkedin.com/in/ksenia-kozhanova-22922043b?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
 
 ## Objectifs
 
