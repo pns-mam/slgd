@@ -1,90 +1,99 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+
 def generate_linear_system(n):
   """
-  Generates a linear system with a diagonally dominant matrix A and vector b.
-
   Args:
-    n: Dimension of the system (size of the matrix A).
+    n: Dimension of the system.
 
   Returns:
-    A: Coefficient matrix (numpy array).
-    b: Right-hand side vector (numpy array).
+    A: Matrix of the slides (numpy array).
+    b: Random right-hand side vector (numpy array).
   """
-  ### TODO: Fill in the necessary code
-
   A = np.zeros((n, n))
   for i in range(n):
-    A[i,i]  = 1
-    
+    # TODO 1: diagonal entry of A
+    raise NotImplementedError("TODO 1")
+    for j in range(n):
+      if i != j:
+        A[i, j] = -1
+
   b = np.random.rand(n)
-
   return A, b
-
-# Example usage:
-n = 100  # Dimension of the system
-A, b = generate_linear_system(n)
 
 
 def jacobi_method(A, b, x0, tol=1e-5, max_iter=1000):
   """
-  Implements the Jacobi method for solving the linear system Ax = b.
-
   Args:
-    A: Coefficient matrix (numpy array).
+    A: Matrix (numpy array).
     b: Right-hand side vector (numpy array).
-    x0: Initial guess for the solution vector (numpy array).
-    tol: Tolerance for convergence.
+    x0: Initial guess (numpy array).
+    tol: Tolerance on the relative residual.
     max_iter: Maximum number of iterations.
 
   Returns:
-    x: Approximate solution vector.
+    x: Approximate solution.
     iterations: Number of iterations performed.
-    errors: List of errors between exact and approximate solution at each iteration.
+    residuals: List of the relative residuals.
   """
-  ### TODO: Review code here
-
   n = A.shape[0]
-  x = x0.copy()
-  errors = []
-  for i in range(max_iter):
-    x_new = np.zeros_like(x)
-    error = 1
-    errors.append(error)
+  x = x0.astype(float)
+  residuals = []
+  for k in range(max_iter):
+    x_new = np.zeros(n)
+    for i in range(n):
+      # TODO 2: Jacobi formula for x_new[i]
+      raise NotImplementedError("TODO 2")
     x = x_new
-    if error < tol:
+
+    # TODO 3: relative residual
+    raise NotImplementedError("TODO 3")
+    residuals.append(residual)
+    if residual <= tol:
       break
 
-  return x, i + 1, errors
+  return x, k + 1, residuals
 
 
-def plot_error(errors, iterations):
-    plt.figure(figsize=(8, 6))
-    plt.plot(range(iterations), errors, marker='o', linestyle='-')
-    plt.semilogy(range(iterations), errors, marker='o', linestyle='-')  # Use semilogy for log-scale on y-axis
-    plt.xlabel("Iterations")
-    plt.ylabel("Error estimate")
-    plt.title("Error vs Iterations (Jacobi Method)")
-    plt.grid(True)
-    plt.show()
+def spectral_radius(A):
+  """
+  Returns:
+    rho: Spectral radius of the Jacobi iteration matrix T.
+  """
+  # TODO 4: compute T, then rho(T)
+  raise NotImplementedError("TODO 4")
+  return rho
 
 
-# Example usage:
-n = 100
-A, b = generate_linear_system(n)  # Generate a linear system
-x0 = np.zeros(np.size(b))
+def plot_residuals(residuals):
+  plt.figure(figsize=(8, 6))
+  plt.semilogy(range(1, len(residuals) + 1), residuals, marker='o')
+  plt.xlabel("Iterations")
+  plt.ylabel("Relative residual")
+  plt.title("Jacobi method")
+  plt.grid(True)
+  plt.show()
 
-# Solve using Jacobi method
-x_jacobi, iterations, errors = jacobi_method(A, b, x0)
 
-# Calculate exact solution
+# Test 1: simple example
+A = np.array([[3, -1, 1],
+              [-1, 3, -1],
+              [1, -1, 3]])
+b = np.array([1, 1, 1])
+x_jacobi, iterations, residuals = jacobi_method(A, b, np.zeros(3))
+print("Test 1")
+print(f"  Jacobi solution: {x_jacobi}")
+print(f"  Direct solution: {np.linalg.solve(A, b)}")
+
+# Test 2: system of the slides
+n = 10
+A, b = generate_linear_system(n)
+x_jacobi, iterations, residuals = jacobi_method(A, b, np.zeros(n))
 x_exact = np.linalg.solve(A, b)
-
-# Print results
-print(f"Iterations: {iterations}")
-print(f"Solution Jacobi: {x_jacobi}")
-print(f"Exact solution: {x_exact}")
-
-# Plot the error
-plot_error(errors, iterations)
+print(f"Test 2: n = {n}")
+print(f"  Spectral radius: {spectral_radius(A):.4f}")
+print(f"  Iterations: {iterations}")
+print(f"  Relative residual: {residuals[-1]:.2e}")
+print(f"  Norm of the error: {np.linalg.norm(x_jacobi - x_exact):.2e}")
+plot_residuals(residuals)
